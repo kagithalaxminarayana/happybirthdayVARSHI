@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#050507"/>
+<title>For Varshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body class="locked">
+<div class="bg" id="bg" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-in">
+    <ul class="links">
+      <li><button data-go="home">Home</button></li><li><button data-go="memories">Memories</button></li>
+      <li><button data-go="reasons">Reasons</button></li><li><button data-go="secret">Secret</button></li>
+      <li><button data-go="final">Final Note</button></li>
+    </ul>
+    <div class="music" id="music">
+      <button id="musicBtn" aria-label="Play or pause music">♪ <span id="musicTxt">PAUSED</span></button>
+      <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume"/>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+  </div>
+  <ul class="drawer" id="drawer"></ul>
+</nav>
+
+<main>
+  <section id="home" class="hero" data-bg="#050507">
+    <div class="glow"></div><canvas class="particles" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="silver eyebrow">HAPPY BIRTHDAY</p>
+      <h1 class="metal" id="heroName"></h1>
+      <p class="tag" id="tagline"></p>
+      <p class="date-line" id="heroDate"></p>
+      <button class="cta" id="enter">ENTER THE MEMORIES <span>→</span></button>
+    </div>
+  </section>
+
+  <div class="after">
+    <section id="photo" class="sec photo" data-bg="#14151a">
+      <p class="pre reveal">THE ONE I KEEP COMING BACK TO</p>
+      <p class="label reveal">MY FAVORITE MEMORY</p>
+      <div class="frame reveal" style="--d:.15s"><div class="zoom" id="zoom"></div><div class="vignette"></div></div>
+      <p class="quote reveal" id="bpq" style="--d:.2s"></p>
+      <p class="meta reveal">MEMORY 01 • US • A MOMENT WORTH KEEPING</p>
+    </section>
+
+    <section class="sec intro" data-bg="#050507">
+      <p class="line reveal">"It's funny how the smallest moments sometimes become the ones we remember most."</p>
+      <p class="line-sm reveal" style="--d:.3s">A few moments. A lot of memories.</p>
+    </section>
+
+    <section id="memories" class="sec" data-bg="#050507">
+      <div class="reveal"><h2 class="title">OUR MEMORIES</h2><p class="sub">A collection of moments I never want to forget.</p></div>
+      <div class="masonry" id="grid1"></div>
+      <div class="interlude"><p class="line reveal">"We didn't know these were the good old days.<br>We were just living them."</p></div>
+      <div class="masonry" id="grid2"></div>
+      <div class="interlude"><p class="line reveal">"And somehow, there are still more memories to make."</p></div>
+    </section>
+
+    <section id="reasons" class="sec" data-bg="#0a1630">
+      <div class="reveal"><h2 class="title">WHY YOU'RE MY BESTIE</h2><p class="sub">There are probably a hundred reasons. Here are a few.</p></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="sec bridge" data-bg="#0a1630">
+      <p class="line reveal">"Some friendships are loud.<br>Some are comfortable.<br>The best ones somehow become both."</p>
+      <h2 class="big metal reveal" style="--d:.4s">AND THEN THERE'S YOU.</h2>
+    </section>
+
+    <section id="secret" class="sec secret" data-bg="#040406">
+      <h2 class="title reveal">THERE'S SOMETHING ELSE...</h2>
+      <p class="sub reveal" style="--d:.15s">You weren't supposed to find this this easily.</p>
+      <p class="since reveal" style="--d:.3s">"But since you're already here..."</p>
+      <div class="envelope reveal" id="env">
+        <div class="flap"></div><div class="light"></div>
+        <div class="env-body"><div class="lock" aria-hidden="true">🔐</div><p>You found the secret message.</p>
+          <button class="cta" id="openBtn">OPEN IT</button></div>
+      </div>
+      <div class="letter" id="letter">
+        <p class="for" id="forName"></p>
+        <p class="msg" aria-live="polite"><span id="typed"></span><span class="caret"></span></p>
+        <div class="ps seq" id="ps"><b>P.S.</b>Yes, I actually spent time making a whole website for your birthday.<br><span class="gold">Worth it.</span></div>
+        <p class="sfoot seq" id="sfoot"></p>
+        <div class="more seq" id="more"><button class="cta" id="moreBtn">ONE MORE THING →</button>
+          <div class="after-more seq" id="moreText">"You made more ordinary days feel memorable."<br><br>"That's rarer than you think."</div></div>
+      </div>
+    </section>
+
+    <section id="final" class="sec final" data-bg="#050507">
+      <p class="label reveal">ONE LAST THING...</p>
+      <p class="para reveal" id="fMsg" style="--d:.2s"></p>
+      <p class="keep reveal" style="--d:.4s">Keep being you.</p>
+      <p class="sign reveal" id="fSign" style="--d:.6s"></p>
+    </section>
+
+    <section class="ending" data-bg="#030304">
+      <canvas class="particles" aria-hidden="true"></canvas>
+      <p class="silver eb-end reveal">HAPPY BIRTHDAY</p>
+      <h2 class="metal end-title reveal" id="endName" style="--d:.3s"></h2>
+      <p class="date reveal" id="endDate" style="--d:.6s"></p>
+      <p class="until reveal" style="--d:.9s">Until the next memory.</p>
+      <button class="replay reveal" id="replay" style="--d:1.1s">↻ EXPERIENCE IT AGAIN</button>
+    </section>
+  </div>
+</main>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Memory viewer"><button class="close" id="lbClose" aria-label="Close">×</button>
+  <figure><div id="lbImg"></div><figcaption id="lbCap"></figcaption></figure></div>
+
+<script src="script.js"></script>
+</body>
+</html>
