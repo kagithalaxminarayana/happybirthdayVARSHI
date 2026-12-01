@@ -7,7 +7,7 @@ const CONFIG = {
     date: "DECEMBER • 07 • 2026",
     endDate: "07 • 12 • 2026",
     tagline: "A little piece of our memories, made just for you.",
-    song: "public/music/perfect.mp3",
+    song: "1.mp3",
     bestPhoto: "1.jpeg",
     bestPhotoPosition: "center 30%",   // keeps faces in frame; tweak e.g. "center 20%"
     bestPhotoQuote: "Some pictures capture a moment. Some pictures bring the whole moment back.",
